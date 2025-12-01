@@ -6,9 +6,7 @@ const form = document.getElementById('add-movie-form');
 
 let allMovies = []; // Stores all movies
 
-// -------------------------
-// Render Movies
-// -------------------------
+
 function renderMovies(moviesToDisplay) {
     movieListDiv.innerHTML = '';
 
@@ -31,9 +29,7 @@ function renderMovies(moviesToDisplay) {
     });
 }
 
-// -------------------------
-// Fetch Movies (READ)
-// -------------------------
+
 function fetchMovies() {
     fetch(API_URL)
         .then(response => response.json())
@@ -46,9 +42,7 @@ function fetchMovies() {
 
 fetchMovies(); // Load on start
 
-// -------------------------
-// Search Filter (FIXED)
-// -------------------------
+
 searchInput.addEventListener('input', function () {
     const searchTerm = searchInput.value.toLowerCase();
 
@@ -60,9 +54,7 @@ searchInput.addEventListener('input', function () {
     renderMovies(filteredMovies);
 });
 
-// -------------------------
-// Add Movie (CREATE)
-// -------------------------
+
 form.addEventListener('submit', function (event) {
     event.preventDefault();
 
@@ -88,9 +80,7 @@ form.addEventListener('submit', function (event) {
         .catch(error => console.error('Error adding movie:', error));
 });
 
-// -------------------------
-// Edit Movie Prompt
-// -------------------------
+
 function editMoviePrompt(id, currentTitle, currentYear, currentGenre) {
     const newTitle = prompt('Enter new Title:', currentTitle);
     const newYearStr = prompt('Enter new Year:', currentYear);
@@ -107,9 +97,6 @@ function editMoviePrompt(id, currentTitle, currentYear, currentGenre) {
     }
 }
 
-// -------------------------
-// Update Movie (PUT)
-// -------------------------
 function updateMovie(movieId, updatedMovieData) {
     fetch(`${API_URL}/${movieId}`, {
         method: 'PUT',
@@ -124,9 +111,7 @@ function updateMovie(movieId, updatedMovieData) {
         .catch(error => console.error('Error updating movie:', error));
 }
 
-// -------------------------
-// Delete Movie (DELETE)
-// -------------------------
+
 function deleteMovie(movieId) {
     fetch(`${API_URL}/${movieId}`, {
         method: 'DELETE'

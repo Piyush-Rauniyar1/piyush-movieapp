@@ -1,18 +1,17 @@
----------- GLOBAL ----------
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #121212;         /* IMDB dark mode */
+    background-color: #121212;       
     color: #ffffff;
     margin: 0;
     padding: 20px;
 }
 
 h1, h2, h3 {
-    color: #f5c518;                    /* IMDB signature yellow */
+    color: #f5c518;                   
     margin-bottom: 10px;
 }
 
-/* ---------- FORM ---------- */
 form {
     background-color: #1f1f1f;
     padding: 20px;
@@ -47,7 +46,6 @@ form button:hover {
     background-color: #dcb217;
 }
 
-/* ---------- SEARCH BAR ---------- */
 #search-input {
     width: 100%;
     max-width: 400px;
@@ -59,14 +57,12 @@ form button:hover {
     margin-bottom: 20px;
 }
 
-/* ---------- MOVIE LIST ---------- */
 #movie-list {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* Each movie item like IMDB list item */
 .movie-item {
     background-color: #1f1f1f;
     padding: 15px;
@@ -76,14 +72,11 @@ form button:hover {
     justify-content: space-between;
     align-items: center;
 }
-
-/* Title + Info */
 .movie-item p {
     margin: 0;
     font-size: 18px;
 }
 
-/* Buttons */
 .movie-item button {
     background-color: #333;
     color: #fff;
